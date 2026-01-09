@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiMitra - AI Farmer Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🌾 KrishiMitra</h1>
+        <p>Your AI-powered farming assistant</p>
+        <textarea id="question" placeholder="Ask about crop care, soil, or weather..."></textarea>
+        <button onclick="askAI()">Ask AI</button>
+        <div id="answer"></div>
+    </div>
+
+    <script>
+        async function askAI() {
+            const question = document.getElementById('question').value;
+            const response = await fetch('/ask', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({question})
+            });
+            const data = await response.json();
+            document.getElementById('answer').innerText = data.answer;
+        }
+    </script>
+</body>
+</html>
